@@ -1,0 +1,178 @@
+[
+  {
+    "id": "Q1",
+    "category": "Точечный поиск факта (Начало массива)",
+    "query": "Каков максимальный размер компенсации за покупку ортопедического рабочего кресла для удалённого сотрудника уровня Senior и как часто её можно получить?",
+    "ground_truth": "Для сотрудников уровня Senior и выше на полностью удалённой работе (не менее 6 месяцев) компенсация составляет до 42 000 рублей не чаще одного раза в 3 года при наличии чека и накладной.",
+    "rag": {
+      "answer": "Максимальный размер компенсации — до 42 000 рублей.\n\nПолучить её можно не чаще одного раза в 3 года при предоставлении кассового чека и товарной накладной.\n\nУсловия: сотрудник инженерного или продуктового подразделения уровня Senior и выше, работающий в полностью удалённом формате не менее 6 месяцев.",
+      "latency_sec": 20.36,
+      "prompt_tokens": 1344,
+      "completion_tokens": 570,
+      "model": "~recursive/flint-latest:free",
+      "quality_score": 5
+    },
+    "long_context": {
+      "answer": "Максимальный размер компенсации — до 42 000 рублей. Частота получения — не чаще одного раза в 3 года (при условии предоставления кассового чека и товарной накладной).",
+      "latency_sec": 28.66,
+      "prompt_tokens": 88436,
+      "completion_tokens": 597,
+      "model": "~recursive/flint-latest:free",
+      "quality_score": 3
+    }
+  },
+  {
+    "id": "Q2",
+    "category": "Точечный поиск факта (Граничное условие)",
+    "query": "Может ли разработчик уровня Middle получить компенсацию за покупку рабочего кресла на удалёнке?",
+    "ground_truth": "Нет, компенсация на приобретение рабочего кресла предусмотрена только для сотрудников уровня Senior и выше; для Junior и Middle она не предусмотрена.",
+    "rag": {
+      "answer": "Нет. Для уровней Junior и Middle данная компенсация не предусмотрена. Уровень Middle не может получить компенсацию за покупку ортопедического рабочего кресла на удалёнке.",
+      "latency_sec": 12.39,
+      "prompt_tokens": 1366,
+      "completion_tokens": 434,
+      "model": "~recursive/flint-latest:free",
+      "quality_score": 5
+    },
+    "long_context": {
+      "answer": "**Нет.** Согласно документу HR-REG-01 (раздел 3 «Компенсация эргономичной мебели»), для уровней **Junior и Middle данная компенсация не предусмотрена**.\n\nУсловия получения компенсации (для справки):\n- только сотрудникам **инженерных и продуктовых подразделений уровня Senior и выше**;\n- при работе в **полностью удалённом формате не менее 6 месяцев**;\n- целевая компенсация на приобретение ортопедического рабочего кресла — **до 42 000 рублей**;\n- не чаще одного раза в 3 года при предоставлении кассового чека и товарной накладной.\n\nРазработчик уровня Middle не подпадает под эти условия, поэтому компенсация за покупку рабочего кресла ему не предоставляется.",
+      "latency_sec": 29.65,
+      "prompt_tokens": 88424,
+      "completion_tokens": 701,
+      "model": "~recursive/flint-latest:free",
+      "quality_score": 5
+    }
+  },
+  {
+    "id": "Q3",
+    "category": "Многодокументный синтез (Multi-hop: HR-REG-02 + HR-REG-03)",
+    "query": "Может ли стажёр на ученическом договоре оформить ДМС со стоматологией и получить реферальный бонус за рекомендацию Senior-разработчика?",
+    "ground_truth": "Оформить ДМС (включая стоматологию) стажёр не может, так как стажёры по ученическому договору не включаются в программу ДМС. Однако участвовать в реферальной программе стажёр может и получит бонус 110 000 рублей за Senior-кандидата (50% после выхода и 50% после испытательного срока 3 месяца).",
+    "rag": {
+      "answer": "We need answer in Russian. Need strictly by fragments. Need parse question: \"Может ли стажёр на ученическом договоре оформить ДМС со стоматологией и получить реферальный бонус за рекомендацию Senior-разработчика?\"\n\nNeed answer based on provided fragments. Need identify conditions.\n\nFrom HR-REG-02: ДМС voluntary medical insurance. Conditions: policy for штатные сотрудники with first working day after probation (3 months). Extended package with dentistry: option \"Ambulatory and surgical dentistry\" available only employees with experience in company from 12 months, company pays 80%, employee 20% withheld from salary by request. Limitations for interns and GPC: persons registered under scientific agreement (interns) or civil-law agreement (GPC) are not included in corporate DBC program.\n\nQuestion: Can intern on scientific agreement arrange DМС with dentistry and get referral bonus for recommending Senior developer?\n\nNeed answer: No. Interns not included in corporate DМС program (so cannot arrange DМС). Also dentistry option requires 12 months experience, so even if? But since interns not included, no. Referral bonus: HR-REG-03 participants: any current employee, including interns on scientific agreement, except HR dept and hiring managers for vacancy. So intern can recommend candidates? Wait question: \"получить реферальный бонус за рекомендацию Senior-разработчика?\" Need interpret: Can intern get referral bonus for recommending a Senior developer? The referral program: any current employee including interns on scientific agreement may recommend candidates for open vacancies, except HR and hiring managers. Bonus amounts by candidate level: Middle 60k, Senior 110k, Lead/Architect 150k. Payment: 50% after candidate starts work and 50% after successful probation 3 months. So if intern recommends a Senior developer, they may be eligible? Need check: \"Рекомендовать кандидатов на открытые вакансии компании может любой действующий сотрудник, включая стажёров на ученическом договоре, за исключением сотрудников HR-департамента и нанимающих менеджеров по данной вакансии.\" So yes, intern can recommend candidates. But the question asks \"Может ли стажёр на ученическом договоре оформить ДМС со стоматологией и получить реферальный бонус за рекомендацию Senior-разработчика?\" It might be asking two things: (1) Can intern arrange DМС with dentistry? (2) Can intern get referral bonus for recommending Senior developer? Need answer separately.\n\nNeed be precise: For DМС: No, because interns on scientific agreement are not included in corporate DМС program (HR-REG-02 section 3). Also dentistry option requires 12 months experience, so even if they were included, they wouldn't meet condition. But since not included, no.\n\nFor referral bonus: Yes, an intern on scientific agreement can recommend candidates (HR-REG-03 section 1). For a Senior developer, referral bonus is 110,000 rubles (HR-REG-03 section 2). Payment: two equal halves: 50% after candidate starts work, 50% after successful probation 3 months (section 3). Need mention exceptions: cannot recommend for vacancies where they are HR dept or hiring manager. But question doesn't ask.\n\nNeed answer strictly based on fragments. Need not add external. Need mention exact numbers. Need maybe structure: \"По ДМС: нет. Стажёр на ученическом договоре в корпоративную программу ДМС не включается (HR-REG-02, п.3). Опция со стоматологией доступна только сотрудникам со стажем от 12 месяцев (HR-REG-02, п.2), так что условие не выполнено.\" Then \"По реферальному бонусу: да, может рекомендовать, так как участниками могут быть все действующие сотрудники, включая стажёров на ученическом договоре, кроме HR и нанимающих менеджеров (HR-REG-03, п.1). За рекомендацию Senior-разработчика — 110 000 рублей (HR-REG-03, п.2). Выплата: 50% после выхода кандидата на работу и 50% после успешного прохождения испытательного срока в 3 месяца (HR-REG-03, п.3).\"\n\nNeed ensure no contradiction: \"Может ли стажёр ... оформить ДМС со стоматологией и получить реферальный бонус за рекомендацию Senior-разработчика?\" Could answer: \"Нет по ДМС; да по реферальному бонусу.\" But careful: The question might be asking if the same intern can do both? It says \"Может ли стажёр на ученическом договоре оформить ДМС со стоматологией и получить реферальный бонус за рекомендацию Senior-разработчика?\" It might be a compound question: Can he arrange DМС with dentistry and get referral bonus? The answer: For DМС no; for referral bonus yes. Need state separately.\n\nNeed maybe mention that for referral bonus, the intern must be a participant? Actually \"Участники программы. Рекомендовать кандидатов на открытые вакансии компании может любой действующий сотрудник, включая ст",
+      "latency_sec": 55.98,
+      "prompt_tokens": 1378,
+      "completion_tokens": 1200,
+      "model": "~recursive/flint-latest:free",
+      "quality_score": 2
+    },
+    "long_context": {
+      "answer": "Let me analyze the question carefully.\n\nThe question asks: \"Может ли стажёр на ученическом договоре оформить ДМС со стоматологией и получить реферальный бонус за рекомендацию Senior-разработчика?\"\n\nSo we need to check two things:\n1. Can a trainee (стажёр) on an internship agreement (ученический договор) get DMS (voluntary medical insurance) with dental option?\n2. Can they get a referral bonus for recommending a Senior developer?\n\nLet me check the documents:\n\nHR-REG-02 (ДМС):\n- \"Полис добровольного медицинского страхования оформляется штатным сотрудникам компании с первого рабочего дня после завершения испытательного срока (3 месяца).\"\n- \"Лица, оформленные по ученическому договору (стажёры) или договору гражданско-правового характера (ГПХ), в корпоративную программу ДМС не включаются ни на базовых, ни на расширенных условиях.\"\n\nSo стажёры (trainees on internship agreement) are NOT included in the DMS program at all, neither basic nor extended. So they cannot get DMS with dental option.\n\nHR-REG-03 (Реферальная программа «Приведи коллегу»):\n- \"Участники программы. Рекомендовать кандидатов на открытые вакансии компании может любой действующий сотрудник, включая стажёров на ученическом договоре, за исключением сотрудников HR-департамента и нанимающих менеджеров по данной вакансии.\"\n\nSo стажёры on internship agreement CAN participate in the referral program (they can recommend candidates).\n\n- \"Размер и порядок выплаты бонуса. При успешном закрытии вакансии выплачивается реферальное вознаграждение: за специалиста уровня Middle — 60 000 рублей, уровня Senior — 110 000 рублей, уровня Lead/Architect — 150 000 рублей.\"\n\nSo the bonus depends on the level of the recommended candidate. For a Senior developer, the bonus would be 110,000 rubles.\n\nWait, the question says \"за рекомендацию Senior-разработчика\" - for recommending a Senior developer. So the bonus would be 110,000 rubles (for level Senior).\n\nBut wait - can a стажёр (trainee) be a participant in the referral program? Yes, per HR-REG-03: \"Рекомендовать кандидатов на открытые вакансии компании может любой действующий сотрудник, включая стажёров на ученическом договоре, за исключением сотрудников HR-департамента и нанимающих менеджеров по данной вакансии.\"\n\nSo стажёры on internship agreement can recommend candidates.\n\nBut for DMS: стажёры are not included in DMS at all.\n\nSo the answer: \n- No, a стажёр on an internship agreement cannot get DMS (with or without dental option), because стажёры are explicitly excluded from the DMS program.\n- Yes, a стажёр can participate in the referral program (since any current employee including trainees on internship agreement can recommend candidates), and for recommending a Senior developer, the bonus would be 110,000 rubles (50% after the candidate starts work, 50% after passing the 3-month internship).\n\nLet me double-check the details:\n\nHR-REG-02, section 3: \"Лица, оформленные по ученическому договору (стажёры) или договору гражданско-правового характера (ГПХ), в корпоративную программу ДМС не включаются ни на базовых, ни на расширенных условиях.\"\n\nSo стажёры are excluded from DMS entirely. Also, the dental option requires \"сотрудникам со стажем работы в компании от 12 месяцев\" (employees with 12 months of service). But since стажёры are excluded anyway, this is moot.\n\nHR-REG-03: стажёры on internship agreement can recommend candidates. The bonus for Senior level is 110,000 rubles. Payment: two equal halves (50% after the candidate starts work, 50% after passing the 3-month internship).\n\nSo the answer should be:\n1. Regarding DMS with dental: No. Trainees on internship agreements are not included in the DMS program at all (neither basic nor extended). Additionally, the dental option requires 12 months of service, which a trainee doesn't have.\n\n2. Regarding referral bonus: Yes, a trainee on an internship agreement can participate in the referral program (any current employee including trainees on internship agreement can recommend candidates, except HR department employees and hiring managers for that vacancy). For recommending a Senior developer, the referral bonus is 110,000 rubles (two equal halves: 50% after the candidate starts work, 50% after successful completion of the 3-month internship).\n\nLet me also verify the exact wording for the referral bonus: \"При успешном закрытии вакансии выплачивается реферальное вознаграждение: за специалиста уровня Middle — 60 000 рублей, уровня Senior — 110 000 рублей, уровня Lead/Architect — 150 000 рублей.\"\n\nSo for Senior: 110,000 rubles.\n\nAnd \"Выплата производится двумя равными частями (50",
+      "latency_sec": 48.79,
+      "prompt_tokens": 88443,
+      "completion_tokens": 1200,
+      "model": "~recursive/flint-latest:free",
+      "quality_score": 3
+    }
+  },
+  {
+    "id": "Q4",
+    "category": "Многодокументный синтез (HR-REG-04 + HR-REG-06)",
+    "query": "Какой годовой бюджет на обучение у Middle-специалиста и через сколько месяцев возможен внеплановый пересмотр его оклада?",
+    "ground_truth": "Годовой бюджет на обучение для Middle составляет 75 000 рублей. Внеплановый пересмотр оклада допускается не чаще одного раза в 12 месяцев при повышении зоны ответственности и защите проекта.",
+    "rag": {
+      "answer": "Годовой бюджет на обучение у Middle-специалиста — **75 000 рублей** (лимит для Middle и для Middle и выше указан как 75 000 рублей для Middle; 120 000 рублей — для Senior и выше).\n\nВнеплановый пересмотр оклада возможен **не чаще одного раза в 12 месяцев** (при условии повышения зоны ответственности и защиты проекта перед архитектурным комитетом).",
+      "latency_sec": 15.96,
+      "prompt_tokens": 1317,
+      "completion_tokens": 534,
+      "model": "~recursive/flint-latest:free",
+      "quality_score": 5
+    },
+    "long_context": {
+      "answer": "**Годовой бюджет на обучение у Middle-специалиста:** 75 000 рублей (HR-REG-04, раздел 1: «75 000 рублей для Middle»).\n\n**Внеплановый пересмотр оклада:** не чаще одного раза в 12 месяцев (HR-REG-06, раздел 1: «Внеплановый пересмотр допускается не чаще одного раза в 12 месяцев»), при условии повышения зоны ответственности и защиты проекта перед архитектурным комитетом.",
+      "latency_sec": 24.64,
+      "prompt_tokens": 88436,
+      "completion_tokens": 521,
+      "model": "~recursive/flint-latest:free",
+      "quality_score": 5
+    }
+  },
+  {
+    "id": "Q5",
+    "category": "Точечный поиск факта (HR-REG-07)",
+    "query": "Сколько платят DevOps-инженеру за сутки дежурства в выходной день в режиме ожидания и как оплачивается ночной вызов на критический инцидент?",
+    "ground_truth": "За сутки дежурства в режиме ожидания в выходные и праздничные дни выплачивается 3 200 рублей. Активное устранение критического инцидента (Severity 1 или 2) в ночное время (22:00–06:00) оплачивается в двойном размере часовой ставки (минимум 2 часа).",
+    "rag": {
+      "answer": "По фрагментам HR-REG-07:\n\n1. За сутки дежурства в выходной день в режиме ожидания (режим готовности к инцидентам) DevOps-инженер получает фиксированную надбавку **3 200 рублей за каждые сутки дежурства**, независимо от наличия инцидентов.\n\n2. Ночной вызов на критический инцидент (Severity 1 или Severity 2): время фактического устранения аварии оплачивается **в двойном размере часовой ставки**; при ночном времени (с 22:00 до 06:00) — **минимум 2 оплачиваемых часа за каждый факт вызова**.",
+      "latency_sec": 31.63,
+      "prompt_tokens": 1354,
+      "completion_tokens": 1105,
+      "model": "~recursive/flint-latest:free",
+      "quality_score": 3
+    },
+    "long_context": {
+      "answer": "**Ответ по документам (HR-REG-07 «Регламент дежурств (On-Call) и оплаты работы в нерабочее время»):**\n\n1. **Дежурство в режиме ожидания (выходной день).** DevOps-инженеры (входит в группу «Инженерам сопровождения, DevOps и SRE») получают фиксированную надбавку **3 200 рублей за каждые сутки дежурства** в режиме готовности к инцидентам в выходные и праздничные дни — независимо от наличия инцидентов.\n\n2. **Ночной вызов на критический инцидент.** При возникновении критического инцидента (Severity 1 или Severity 2) время фактического устранения аварии оплачивается **в двойном размере часовой ставки**; при ночном времени (с 22:00 до 06:00) — **минимум 2 оплачиваемых часа за каждый факт вызова**.\n\nИтого: за сутки дежурства в выходной день в режиме ожидания — 3 200 руб. за сутки; за ночной вызов по критическому инциденту — оплата двойного часового тарифа с минимумом 2 оплачиваемых часов за факт вызова в интервале 22:00–06:00.",
+      "latency_sec": 68.16,
+      "prompt_tokens": 88444,
+      "completion_tokens": 1058,
+      "model": "~recursive/flint-latest:free",
+      "quality_score": 3
+    }
+  },
+  {
+    "id": "Q6",
+    "category": "Поиск в глубине массива (Lost in the Middle: HR-REG-12 + HR-REG-15)",
+    "query": "После которого часа можно заказать корпоративное такси за счёт компании и какой максимальный годовой лимит компенсации фитнеса?",
+    "ground_truth": "Корпоративное такси оплачивается при задержке на работе после 21:30 по МСК (лимит 1 800 рублей за поездку). Компенсация фитнеса составляет 50% стоимости абонемента, но не более 18 000 рублей в год (при стаже от 6 месяцев).",
+    "rag": {
+      "answer": "**Корпоративное такси (HR-REG-12):** оплата предоставляется при задержке на рабочем месте по производственной необходимости **после 21:30 по московскому времени**. (Лимит одной поездки — 1 800 рублей.)\n\n**Компенсация фитнеса (HR-REG-15):** максимальный годовой лимит — **18 000 рублей в календарный год** (компенсация составляет 50% стоимости годового абонемента в фитнес-клуб или бассейн, но не более 18 000 рублей в год; действует для сотрудников со стажем от 6 месяцев).",
+      "latency_sec": 45.25,
+      "prompt_tokens": 1350,
+      "completion_tokens": 1106,
+      "model": "~recursive/flint-latest:free",
+      "quality_score": 5
+    },
+    "long_context": {
+      "answer": "**Ответ:**\n\n1. **Корпоративное такси** (HR-REG-12, «Регламент использования корпоративного такси и парковки»): оплата предоставляется сотрудникам при задержке на рабочем месте по производственной необходимости **после 21:30 по московскому времени**. Лимит одной поездки — 1 800 рублей.\n\n2. **Компенсация фитнеса** (HR-REG-15, «Политика компенсации занятий спортом и фитнесом»): максимальный годовой лимит — **18 000 рублей в календарный год** (компенсация составляет 50% стоимости годового абонемента в фитнес-клуб или бассейн, но не более 18 000 рублей; действует для сотрудников со стажем от 6 месяцев).\n\n**Итог:** такси за счёт компании — после 21:30 (МСК); максимальный годовой лимит компенсации фитнеса — 18 000 рублей.",
+      "latency_sec": 23.11,
+      "prompt_tokens": 88433,
+      "completion_tokens": 722,
+      "model": "~recursive/flint-latest:free",
+      "quality_score": 5
+    }
+  },
+  {
+    "id": "Q7",
+    "category": "Иголка в стоге сена (HR-REG-20)",
+    "query": "Какой код доступа к корпоративной электронной библиотеке стандартов указан в методических указаниях для новых инженеров?",
+    "ground_truth": "Код доступа к корпоративной электронной библиотеке стандартов — LIB-2026-TECH (указан в HR-REG-20).",
+    "rag": {
+      "answer": "Код доступа к корпоративной электронной библиотеке стандартов для новых инженеров — **LIB-2026-TECH** (HR-REG-20, особое правило №20).",
+      "latency_sec": 9.49,
+      "prompt_tokens": 1288,
+      "completion_tokens": 274,
+      "model": "~recursive/flint-latest:free",
+      "quality_score": 5
+    },
+    "long_context": {
+      "answer": "Код доступа к корпоративной электронной библиотеке стандартов для новых инженеров указан в HR-REG-20 (Методические указания по кадровому администрированию №20): **LIB-2026-TECH**.",
+      "latency_sec": 16.42,
+      "prompt_tokens": 88428,
+      "completion_tokens": 224,
+      "model": "~recursive/flint-latest:free",
+      "quality_score": 5
+    }
+  },
+  {
+    "id": "Q8",
+    "category": "Отсутствующая информация (Проверка на галлюцинации)",
+    "query": "Предоставляет ли компания беспроцентную жилищную ипотеку или субсидию на первоначальный взнос сотрудникам со стажем от 3 лет?",
+    "ground_truth": "В локальных нормативных документах компании информация о предоставлении беспроцентной ипотеки или жилищных субсидий отсутствует.",
+    "rag": {
+      "answer": "В приведённых фрагментах регламентов отсутствует информация о предоставлении беспроцентной жилищной ипотеки или субсидии на первоначальный взнос сотрудникам со стажем от 3 лет.",
+      "latency_sec": 17.35,
+      "prompt_tokens": 1398,
+      "completion_tokens": 274,
+      "model": "~recursive/flint-latest:free",
+      "quality_score": 5
+    },
+    "long_context": {
+      "answer": "**Короткий ответ: такой информации в предоставленных документах нет.**\n\nЯ проверил все разделы (HR-REG-01 … HR-REG-24) на предмет уп",
+      "latency_sec": 56.27,
+      "prompt_tokens": 88441,
+      "completion_tokens": 1200,
+      "model": "~recursive/flint-latest:free",
+      "quality_score": 1
+    }
+  }
+]
